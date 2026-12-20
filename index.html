@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berkshire Hathaway Inc. — Concept Redesign | MFI Mishu</title>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brandBlue: '#1877F2',
+            brandIndigo: '#5d4ff7',
+          },
+          animation: {
+            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+          },
+          keyframes: {
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 18px rgba(24, 119, 242, 0.65), 0 0 36px rgba(93, 79, 247, 0.35)' },
+              '50%': { boxShadow: '0 0 28px rgba(24, 119, 242, 0.92), 0 0 52px rgba(93, 79, 247, 0.55)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Prevent horizontal overflow across all viewports */
+    html, body {
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+
+    /* Slider touch/drag lock */
+    .comparison-slider-handle {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Floating contact widget staggered bounce-out */
+    .contact-menu-item {
+      opacity: 0;
+      transform: translateY(14px) scale(0.75);
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+    }
+
+    .contact-widget.open .contact-menu-item,
+    .contact-widget:hover .contact-menu-item {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .contact-widget.open .contact-menu-item:nth-child(1),
+    .contact-widget:hover .contact-menu-item:nth-child(1) {
+      transition-delay: 0.04s;
+    }
+    .contact-widget.open .contact-menu-item:nth-child(2),
+    .contact-widget:hover .contact-menu-item:nth-child(2) {
+      transition-delay: 0.1s;
+    }
+    .contact-widget.open .contact-menu-item:nth-child(3),
+    .contact-widget:hover .contact-menu-item:nth-child(3) {
+      transition-delay: 0.16s;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-[#1877F2] selection:text-white transition-colors duration-200">
+
+  <!-- Top Banner Disclaimer -->
+  <div class="w-full bg-gradient-to-r from-[#1877F2]/25 via-slate-900 to-[#5d4ff7]/25 dark:from-[#1877F2]/25 dark:via-slate-900 dark:to-[#5d4ff7]/25 border-b border-[#1877F2]/40 px-4 py-2.5 text-center">
+    <p class="text-xs sm:text-sm font-medium text-blue-100 tracking-wide">
+      Interactive Frontend Demo (GitHub Pages Static Host) — Unofficial Concept Redesign Case Study; not affiliated with Berkshire Hathaway Inc.
+    </p>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 w-full bg-white/90 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80 transition-colors">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Identity: Glowing Blue "M" Badge + Concept Redesign Context -->
+      <a id="brand-link" href="#top" class="flex items-center gap-3 group focus:outline-none min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-xl bg-gradient-to-br from-[#1877F2] to-[#5d4ff7] flex items-center justify-center font-extrabold text-white text-xl sm:text-2xl animate-pulse-glow border border-blue-400/50 transition-transform duration-200 group-hover:scale-105">
+          M
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-tight truncate">
+            Berkshire Hathaway Inc. — Concept Redesign
+          </span>
+          <span id="nav-brand-subtitle" class="text-[11px] sm:text-xs text-[#1877F2] dark:text-blue-400 font-medium truncate">
+            MFI Mishu Case Study · 3555 Farnam Street, Omaha, NE 68131
+          </span>
+        </div>
+      </a>
+
+      <!-- Header Actions -->
+      <nav class="flex items-center gap-2 shrink-0">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle dark or light theme"
+          class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition-colors"
+        >
+          <svg id="theme-icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="theme-icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+        <a id="nav-portfolio-link" href="#" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700/80 transition-colors">
+          <span>Portfolio</span>
+        </a>
+        <a id="nav-demo-link" href="#" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-white bg-[#1877F2] hover:bg-[#5d4ff7] shadow-lg shadow-[#1877F2]/25 transition-all">
+          <span>Live Demo</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-28 sm:pt-14 sm:pb-32 space-y-16 sm:space-y-20">
+
+    <!-- Hero Section -->
+    <section class="text-center max-w-3xl mx-auto space-y-5">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1877F2]/15 border border-[#1877F2]/40 text-[#1877F2] dark:text-blue-300 text-xs sm:text-sm font-medium">
+        <span class="w-2 h-2 rounded-full bg-[#5d4ff7] animate-pulse"></span>
+        Before &amp; After Case Study · <span id="hero-brand-name">MFI Mishu</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+        Berkshire Hathaway Inc. — <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#1877F2] to-[#5d4ff7]">Concept Redesign</span>
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+        Official Headquarters: <strong class="text-slate-900 dark:text-slate-200">3555 Farnam Street, Omaha, NE 68131</strong>. Reimagining the classic 1990s-style link wall into a scannable, accessible, mobile-first directory while preserving every original resource.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a id="hero-demo-btn" href="#" class="px-6 py-3 rounded-xl font-semibold text-sm sm:text-base bg-[#1877F2] hover:bg-[#5d4ff7] text-white shadow-lg shadow-[#1877F2]/30 transition-all hover:-translate-y-0.5">
+          Open Live Demo
+        </a>
+        <a href="#after-directory" class="px-6 py-3 rounded-xl font-semibold text-sm sm:text-base bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition-all">
+          Browse After Directory
+        </a>
+      </div>
+    </section>
+
+    <!-- Before / After Interactive Slider Section -->
+    <section aria-label="Before and After Comparison Slider" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Before / After Comparison Slider</h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Drag across the frame with mouse or touch, or use a preset below.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+          <button type="button" data-preset="100" class="preset-btn px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition-colors">Before (100%)</button>
+          <button type="button" data-preset="50" class="preset-btn px-3 py-1.5 rounded-lg bg-[#1877F2]/15 hover:bg-[#1877F2]/25 text-[#1877F2] dark:text-blue-300 border border-[#1877F2]/40 transition-colors">50 / 50</button>
+          <button type="button" data-preset="0" class="preset-btn px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition-colors">After (100%)</button>
+        </div>
+      </div>
+
+      <!-- Slider Frame -->
+      <div id="comparison-container" class="comparison-slider-handle relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[620px] rounded-2xl overflow-hidden border border-slate-300 dark:border-slate-700/80 shadow-2xl bg-slate-900 select-none cursor-ew-resize">
+        <!-- AFTER Layer -->
+        <img
+          id="after-image"
+          src="./mishu2.png"
+          alt="After: Concept Redesign"
+          class="absolute inset-0 w-full h-full object-cover object-top pointer-events-none select-none"
+          draggable="false"
+        />
+        <span class="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#5d4ff7]/90 text-white backdrop-blur-sm border border-indigo-300/40 shadow-md pointer-events-none">
+          After
+        </span>
+
+        <!-- BEFORE Clipped Layer -->
+        <div id="before-overlay" class="absolute inset-0 overflow-hidden pointer-events-none" style="clip-path: inset(0 50% 0 0);">
+          <img
+            id="before-image"
+            src="./mishu1.png"
+            alt="Before: Original Page"
+            class="absolute inset-0 w-full h-full object-cover object-top pointer-events-none select-none"
+            draggable="false"
+          />
+          <span class="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900/90 text-slate-100 backdrop-blur-sm border border-slate-600 shadow-md pointer-events-none">
+            Before
+          </span>
+        </div>
+
+        <!-- Divider Handle -->
+        <div id="slider-divider" class="absolute top-0 bottom-0 z-20 w-0.5 bg-[#1877F2] shadow-[0_0_12px_rgba(24,119,242,0.95)] pointer-events-none" style="left: 50%;">
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-[#1877F2] to-[#5d4ff7] border-2 border-white text-white shadow-xl flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accessible Range Control -->
+      <div class="flex items-center gap-3 px-1 pt-1">
+        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Before</span>
+        <input
+          id="slider-range"
+          type="range"
+          min="0"
+          max="100"
+          value="50"
+          aria-label="Comparison slider percentage"
+          class="w-full h-2 bg-slate-300 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#1877F2]"
+        />
+        <span class="text-xs font-semibold text-[#5d4ff7] dark:text-indigo-400">After</span>
+      </div>
+    </section>
+
+    <!-- Searchable / Filterable "After" Directory -->
+    <section id="after-directory" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-1">
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Searchable "After" Resource Directory</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Every link from the original Berkshire Hathaway home page, organized and filterable.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
+          <input
+            id="directory-search"
+            type="search"
+            placeholder="Filter links (e.g. Buffett, SEC, GEICO)..."
+            aria-label="Filter directory resources"
+            class="w-full sm:w-64 px-3.5 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#1877F2]"
+          />
+          <select
+            id="directory-category"
+            aria-label="Filter by category"
+            class="px-3.5 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#5d4ff7]"
+          >
+            <option value="all">All Categories</option>
+            <option value="announcements">Announcements &amp; Notices</option>
+            <option value="reports">Reports &amp; Filings</option>
+            <option value="letters">Shareholder Letters</option>
+            <option value="governance">Governance &amp; Subsidiaries</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="directory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <p id="directory-empty" class="hidden text-center text-sm text-slate-500 dark:text-slate-400 py-8">
+        No matching resources found. Try clearing your search filter.
+      </p>
+
+      <!-- GEICO Notice Callout -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900/90 border border-[#1877F2]/30 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+        <div class="space-y-1">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#1877F2]">GEICO Notice</span>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Auto Insurance Rate Quote Information</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            For a free car insurance rate quote that could save you substantial money, visit <span class="font-medium text-slate-800 dark:text-slate-200">www.geico.com</span> or call <span class="font-medium text-slate-800 dark:text-slate-200">1-888-395-6349</span>, 24 hours a day.
+          </p>
+        </div>
+        <a href="https://www.geico.com" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-[#1877F2] hover:bg-[#5d4ff7] transition-colors text-center">
+          Visit GEICO
+        </a>
+      </div>
+    </section>
+
+    <!-- Concise UX Audit Checklist -->
+    <section id="ux-audit" class="space-y-6">
+      <div class="space-y-1">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">UX Audit Checklist</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400">Targeted fixes addressing the primary usability gaps of the legacy page.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#1877F2]">01 · Link Wall</div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Eliminating Dense Link Walls</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Grouped 15+ unstyled hyperlinks into categorized, searchable cards with clear labels.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#5d4ff7]">02 · Hierarchy</div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Strengthening Visual Hierarchy</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Introduced structured headings, metadata badges, and high-contrast focal actions.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#1877F2]">03 · Mobile Spacing</div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Fixing Mobile Spacing &amp; Overflow</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Applied responsive grids, touch-friendly controls, and strict horizontal overflow guards.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Card -->
+    <section class="rounded-3xl bg-gradient-to-br from-[#1877F2]/20 via-white to-[#5d4ff7]/15 dark:from-[#1877F2]/25 dark:via-slate-900 dark:to-[#5d4ff7]/20 border border-[#1877F2]/35 p-8 sm:p-10 text-center space-y-4">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Explore the Full Concept &amp; Portfolio</h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl mx-auto">
+        Review the interactive demo build or return to MFI Mishu's main portfolio.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <a id="cta-demo-btn" href="#" class="px-6 py-3 rounded-xl font-semibold text-sm sm:text-base bg-[#1877F2] hover:bg-[#5d4ff7] text-white shadow-lg transition-all">
+          Launch Live Demo
+        </a>
+        <a id="cta-portfolio-btn" href="#" class="px-6 py-3 rounded-xl font-semibold text-sm sm:text-base bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-600 transition-all">
+          Return to Portfolio
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 py-8 px-4 text-center text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-1">
+    <p>Copyright &copy; 1977-2026 Berkshire Hathaway Inc. · 3555 Farnam Street, Omaha, NE 68131</p>
+    <p class="text-slate-500">Concept Redesign by <span id="footer-brand-name" class="font-medium text-slate-700 dark:text-slate-300">MFI Mishu</span></p>
+  </footer>
+
+  <!-- Overlap-Safe Floating Contact Widget -->
+  <div id="contact-widget" class="contact-widget fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-50 flex flex-col items-end gap-3">
+    <div class="flex flex-col items-end gap-2.5">
+      <!-- WhatsApp -->
+      <a id="widget-whatsapp" href="#" target="_blank" rel="noopener noreferrer" aria-label="Contact on WhatsApp" class="contact-menu-item flex items-center gap-2.5 pl-3.5 pr-2 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg text-xs font-semibold">
+        <span>WhatsApp</span>
+        <span class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.85 11.85 0 005.72 1.46h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43zM12.05 21.8a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.9 6.99c0 5.45-4.44 9.91-9.89 9.91z"/>
+          </svg>
+        </span>
+      </a>
+      <!-- Telegram -->
+      <a id="widget-telegram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Contact on Telegram" class="contact-menu-item flex items-center gap-2.5 pl-3.5 pr-2 py-2 rounded-full bg-[#1877F2] hover:bg-[#5d4ff7] text-white shadow-lg text-xs font-semibold">
+        <span>Telegram</span>
+        <span class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+          </svg>
+        </span>
+      </a>
+      <!-- Gmail -->
+      <a id="widget-email" href="#" aria-label="Contact via Gmail" class="contact-menu-item flex items-center gap-2.5 pl-3.5 pr-2 py-2 rounded-full bg-[#5d4ff7] hover:bg-[#1877F2] text-white shadow-lg text-xs font-semibold">
+        <span>Gmail</span>
+        <span class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+        </span>
+      </a>
+    </div>
+
+    <button id="contact-toggle" type="button" aria-expanded="false" aria-label="Toggle contact menu" class="w-14 h-14 rounded-full bg-gradient-to-br from-[#1877F2] to-[#5d4ff7] text-white shadow-xl border border-blue-400/50 flex items-center justify-center transition-transform duration-200 hover:scale-105 focus:outline-none animate-pulse-glow">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    const CASE_CONFIG = {
+      brandName: "MFI Mishu",
+      beforeImg: "./mishu1.png",
+      afterImg: "./mishu2.png",
+      liveDemoUrl: "REPLACE_WITH_ECOMMERCE_DEMO_URL",
+      portfolioReturnUrl: "REPLACE_WITH_MAIN_PORTFOLIO_URL",
+      telegramUrl: "https://t.me/Mfimishu0",
+      whatsappUrl: "https://wa.me/8801350201421",
+      email: "mishuislam0135@gmail.com"
+    };
+
+    const DIRECTORY_ITEMS = [
+      { title: "Announcement & Tribute", category: "announcements", url: "https://www.berkshirehathaway.com", meta: "Official Notice · Passing of Warren Buffett & Tribute from Greg Abel" },
+      { title: "Fraudulent Claims Notice", category: "announcements", url: "https://www.berkshirehathaway.com", meta: "Investor Alert · Investment Products & Political Candidates" },
+      { title: "Archived Message", category: "announcements", url: "https://www.berkshirehathaway.com", meta: "Archive · Message from Warren Buffett" },
+      { title: "News Releases", category: "announcements", url: "https://www.berkshirehathaway.com", meta: "Press Room · Updated December 1, 2026" },
+      { title: "Annual & Interim Reports", category: "reports", url: "https://www.berkshirehathaway.com", meta: "Financials · Updated November 7, 2026" },
+      { title: "Annual Meeting Information", category: "reports", url: "https://www.berkshirehathaway.com", meta: "Shareholders · Updated December 4, 2026" },
+      { title: "SEC Filings", category: "reports", url: "https://www.sec.gov", meta: "EDGAR" },
+      { title: "Operating Companies", category: "governance", url: "https://www.berkshirehathaway.com", meta: "Subsidiaries" },
+      { title: "Shareholder Letters — Greg Abel", category: "letters", url: "https://www.berkshirehathaway.com", meta: "Leadership · Updated February 28, 2026" },
+      { title: "Shareholder Letters — Warren Buffett", category: "letters", url: "https://www.berkshirehathaway.com", meta: "Annual Letters · Updated February 28, 2026" },
+      { title: "Shareholder Letters — 50th Anniversary", category: "letters", url: "https://www.berkshirehathaway.com", meta: "Special Report · Past, Present and Future" },
+      { title: "Shareholder Letters — Wesco", category: "letters", url: "https://www.berkshirehathaway.com", meta: "Historical · Charlie Munger" },
+      { title: "Energy Presentations", category: "governance", url: "https://www.brkenergy.com", meta: "BHE" },
+      { title: "Corporate Governance", category: "governance", url: "https://www.berkshirehathaway.com", meta: "Board & Policy" },
+      { title: "Common Stock Information", category: "reports", url: "https://www.berkshirehathaway.com", meta: "BRK.A / BRK.B" },
+      { title: "Sustainability", category: "governance", url: "https://www.berkshirehathaway.com", meta: "ESG" },
+      { title: "Legal Disclaimer", category: "announcements", url: "https://www.berkshirehathaway.com", meta: "Terms · If you have any comments about our WEB page, direct response is unavailable." }
+    ];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      try {
+        // Hydrate Brand & Links
+        const heroBrand = document.getElementById("hero-brand-name");
+        const footerBrand = document.getElementById("footer-brand-name");
+        if (heroBrand) heroBrand.textContent = CASE_CONFIG.brandName;
+        if (footerBrand) footerBrand.textContent = CASE_CONFIG.brandName;
+
+        ["nav-demo-link", "hero-demo-btn", "cta-demo-btn"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute("href", CASE_CONFIG.liveDemoUrl);
+        });
+
+        ["nav-portfolio-link", "cta-portfolio-btn"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute("href", CASE_CONFIG.portfolioReturnUrl);
+        });
+
+        const waEl = document.getElementById("widget-whatsapp");
+        if (waEl) waEl.setAttribute("href", CASE_CONFIG.whatsappUrl);
+        const tgEl = document.getElementById("widget-telegram");
+        if (tgEl) tgEl.setAttribute("href", CASE_CONFIG.telegramUrl);
+        const emailEl = document.getElementById("widget-email");
+        if (emailEl) emailEl.setAttribute("href", `mailto:${CASE_CONFIG.email}`);
+
+        // Dark / Light Theme Toggle
+        const themeToggle = document.getElementById("theme-toggle");
+        const applyTheme = (isDark) => {
+          document.documentElement.classList.toggle("dark", isDark);
+          document.body.classList.toggle("bg-slate-950", isDark);
+          document.body.classList.toggle("text-slate-100", isDark);
+          document.body.classList.toggle("bg-slate-50", !isDark);
+          document.body.classList.toggle("text-slate-900", !isDark);
+        };
+        applyTheme(true);
+
+        if (themeToggle) {
+          themeToggle.addEventListener("click", () => {
+            const nextDark = !document.documentElement.classList.contains("dark");
+            applyTheme(nextDark);
+          });
+        }
+
+        // Before / After Images with clean fallback labels
+        const beforeImgEl = document.getElementById("before-image");
+        const afterImgEl = document.getElementById("after-image");
+
+        if (beforeImgEl) {
+          beforeImgEl.src = CASE_CONFIG.beforeImg;
+          beforeImgEl.onerror = () => {
+            beforeImgEl.onerror = null;
+            const canvas = document.createElement("canvas");
+            canvas.width = 1280;
+            canvas.height = 720;
+            const ctx = canvas.getContext("2d");
+            if (ctx) {
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.fillStyle = "#1e1b4b";
+              ctx.textAlign = "center";
+              ctx.font = "bold 36px Georgia, serif";
+              ctx.fillText("BERKSHIRE HATHAWAY INC.", 640, 80);
+              ctx.font = "22px Georgia, serif";
+              ctx.fillText("3555 Farnam Street · Omaha, NE 68131", 640, 118);
+              ctx.font = "bold 26px Georgia, serif";
+              ctx.fillText("Official Home Page", 640, 154);
+              ctx.fillStyle = "#312e81";
+              ctx.font = "18px Georgia, serif";
+              const leftLinks = [
+                "• Announcement of the Passing of Warren Buffett",
+                "• Archived: A Message from Warren Buffett",
+                "• Annual & Interim Reports",
+                "• Link to SEC Filings",
+                "• Greg Abel's Letters to Shareholders",
+                "• Warren Buffett's Letters to Shareholders"
+              ];
+              const rightLinks = [
+                "• Fraudulent Claims Notice",
+                "• News Releases (incl. Archived Letters)",
+                "• Annual Meeting Information",
+                "• Links to Operating Companies",
+                "• BHE Investor Presentations",
+                "• Corporate Governance & Sustainability"
+              ];
+              leftLinks.forEach((txt, i) => ctx.fillText(txt, 350, 225 + i * 44));
+              rightLinks.forEach((txt, i) => ctx.fillText(txt, 930, 225 + i * 44));
+              ctx.fillStyle = "#0f172a";
+              ctx.font = "bold 16px Georgia, serif";
+              ctx.fillText("GEICO — WWW.GEICO.COM OR CALL 1-888-395-6349, 24 HOURS A DAY", 640, 520);
+              ctx.font = "14px Georgia, serif";
+              ctx.fillText("If you have any comments about our WEB page, due to limited personnel we are unable to provide a direct response.", 640, 555);
+              ctx.font = "bold 16px Georgia, serif";
+              ctx.fillText("Legal Disclaimer  |  Copyright © 1977-2026 Berkshire Hathaway Inc.", 640, 592);
+              ctx.fillStyle = "#1877F2";
+              ctx.font = "bold 18px sans-serif";
+              ctx.fillText("Before", 640, 650);
+              beforeImgEl.src = canvas.toDataURL("image/png");
+              return;
+            }
+            beforeImgEl.src = "https://placehold.co/1280x720/1e293b/e2e8f0?text=Before:+Original+Page";
+          };
+        }
+
+        if (afterImgEl) {
+          afterImgEl.src = CASE_CONFIG.afterImg;
+          afterImgEl.onerror = () => {
+            afterImgEl.onerror = null;
+            const canvas = document.createElement("canvas");
+            canvas.width = 1280;
+            canvas.height = 720;
+            const ctx = canvas.getContext("2d");
+            if (ctx) {
+              const grad = ctx.createLinearGradient(0, 0, 1280, 720);
+              grad.addColorStop(0, "#0f172a");
+              grad.addColorStop(0.5, "#1877F2");
+              grad.addColorStop(1, "#5d4ff7");
+              ctx.fillStyle = grad;
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+              ctx.fillRect(72, 64, 1136, 592);
+              ctx.fillStyle = "#ffffff";
+              ctx.textAlign = "center";
+              ctx.font = "bold 40px Inter, sans-serif";
+              ctx.fillText("Berkshire Hathaway Inc. — Concept Redesign", 640, 165);
+              ctx.fillStyle = "#bfdbfe";
+              ctx.font = "500 22px Inter, sans-serif";
+              ctx.fillText("3555 Farnam Street, Omaha, NE 68131 · MFI Mishu Case Study", 640, 215);
+              const cards = [
+                "Announcements & Notices",
+                "Reports & SEC Filings",
+                "Shareholder Letters",
+                "Governance & GEICO"
+              ];
+              cards.forEach((label, idx) => {
+                const x = 140 + (idx % 2) * 510;
+                const y = 285 + Math.floor(idx / 2) * 145;
+                ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+                ctx.fillRect(x, y, 480, 112);
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 22px Inter, sans-serif";
+                ctx.fillText(label, x + 240, y + 64);
+              });
+              ctx.fillStyle = "#93c5fd";
+              ctx.font = "bold 18px Inter, sans-serif";
+              ctx.fillText("After", 640, 628);
+              afterImgEl.src = canvas.toDataURL("image/png");
+              return;
+            }
+            afterImgEl.src = "https://placehold.co/1280x720/1877F2/ffffff?text=After:+Concept+Redesign";
+          };
+        }
+
+        // Interactive Slider
+        const container = document.getElementById("comparison-container");
+        const beforeOverlay = document.getElementById("before-overlay");
+        const divider = document.getElementById("slider-divider");
+        const rangeInput = document.getElementById("slider-range");
+        const presetBtns = document.querySelectorAll(".preset-btn");
+        let isDragging = false;
+
+        function setSliderPosition(percent) {
+          const clamped = Math.max(0, Math.min(100, percent));
+          if (beforeOverlay) beforeOverlay.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+          if (divider) divider.style.left = `${clamped}%`;
+          if (rangeInput) rangeInput.value = String(Math.round(clamped));
+        }
+
+        function getPercentFromClientX(clientX) {
+          if (!container) return 50;
+          const rect = container.getBoundingClientRect();
+          if (rect.width === 0) return 50;
+          return ((clientX - rect.left) / rect.width) * 100;
+        }
+
+        if (container) {
+          container.addEventListener("mousedown", (e) => {
+            isDragging = true;
+            setSliderPosition(getPercentFromClientX(e.clientX));
+          });
+          window.addEventListener("mousemove", (e) => {
+            if (isDragging) setSliderPosition(getPercentFromClientX(e.clientX));
+          });
+          window.addEventListener("mouseup", () => { isDragging = false; });
+
+          container.addEventListener("touchstart", (e) => {
+            if (e.touches.length > 0) {
+              isDragging = true;
+              setSliderPosition(getPercentFromClientX(e.touches[0].clientX));
+            }
+          }, { passive: true });
+          window.addEventListener("touchmove", (e) => {
+            if (isDragging && e.touches.length > 0) {
+              setSliderPosition(getPercentFromClientX(e.touches[0].clientX));
+            }
+          }, { passive: true });
+          window.addEventListener("touchend", () => { isDragging = false; });
+        }
+
+        if (rangeInput) {
+          rangeInput.addEventListener("input", (e) => setSliderPosition(Number(e.target.value)));
+        }
+
+        presetBtns.forEach((btn) => {
+          btn.addEventListener("click", () => setSliderPosition(Number(btn.getAttribute("data-preset"))));
+        });
+
+        // Searchable / Filterable Directory
+        const directoryGrid = document.getElementById("directory-grid");
+        const directorySearch = document.getElementById("directory-search");
+        const directoryCategory = document.getElementById("directory-category");
+        const directoryEmpty = document.getElementById("directory-empty");
+
+        function renderDirectory() {
+          if (!directoryGrid) return;
+          const query = (directorySearch ? directorySearch.value : "").trim().toLowerCase();
+          const category = directoryCategory ? directoryCategory.value : "all";
+
+          const filtered = DIRECTORY_ITEMS.filter((item) => {
+            const matchesCategory = category === "all" || item.category === category;
+            const matchesQuery = !query || item.title.toLowerCase().includes(query) || item.meta.toLowerCase().includes(query);
+            return matchesCategory && matchesQuery;
+          });
+
+          directoryGrid.innerHTML = filtered.map((item) => `
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="group p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-[#1877F2] dark:hover:border-[#5d4ff7] transition-all flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-[#1877F2] dark:text-blue-400">${item.meta}</span>
+                <span class="block text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#5d4ff7] transition-colors truncate">${item.title}</span>
+              </div>
+              <svg class="w-4 h-4 shrink-0 text-slate-400 group-hover:text-[#1877F2] transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          `).join("");
+
+          if (directoryEmpty) {
+            directoryEmpty.classList.toggle("hidden", filtered.length > 0);
+          }
+        }
+
+        renderDirectory();
+        if (directorySearch) directorySearch.addEventListener("input", renderDirectory);
+        if (directoryCategory) directoryCategory.addEventListener("change", renderDirectory);
+
+        // Floating Contact Widget Toggle
+        const contactWidget = document.getElementById("contact-widget");
+        const contactToggle = document.getElementById("contact-toggle");
+        if (contactWidget && contactToggle) {
+          contactToggle.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const isOpen = contactWidget.classList.toggle("open");
+            contactToggle.setAttribute("aria-expanded", String(isOpen));
+          });
+          document.addEventListener("click", (e) => {
+            if (!contactWidget.contains(e.target)) {
+              contactWidget.classList.remove("open");
+              contactToggle.setAttribute("aria-expanded", "false");
+            }
+          });
+        }
+      } catch (err) {
+        console.error("Initialization error:", err);
+      }
+    });
+  </script>
+</body>
+</html>
